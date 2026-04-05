@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>画像判定アプリ</title>
+</head>
+<body>
+    <h1>画像判定アプリ</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" accept="image/*">
+        <button type="submit">判定</button>
+    </form>
+
+    {% if results %}
+    <h2>判定結果</h2>
+    <table border="1">
+        <tr>
+            <th>カテゴリ</th>
+            <th>確率</th>
+        </tr>
+        {% for result in results %}
+        <tr>
+            <td>{{ result.1 }}</td>
+            <td>{{ result.2|floatformat:4 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>
